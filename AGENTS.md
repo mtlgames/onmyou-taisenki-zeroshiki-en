@@ -9,7 +9,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Smoke:    `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/onmyou_zeroshiki_en.gba --out work/qa/smoke --route tools/routes/boot.txt --smoke`
 - Warp:     `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/onmyou_zeroshiki_en.gba --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='<name>'" --frames 20000 --mash 40` (stops itself; scenes: `tools/debug/scenes.txt`, notes `docs/re/debug.md`; all scenes + states: `python -X utf8 tools/debug/warp_all.py`; never ask the user to play to a scene)
 - Release:  `python -X utf8 tools/release.py` (patch + verify; never publish without the user)
-- Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
+- Clean:    `python -X utf8 "$(python tools/skill.py)/scripts/clean.py"` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 - Hooks:    `git config core.hooksPath tools/hooks` once per clone.
 
 ## Paths
